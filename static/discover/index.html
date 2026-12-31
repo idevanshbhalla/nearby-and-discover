@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discover</title><meta name="description" content="Follow a topic across several platforms in one feed."><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 30' fill='none' stroke-width='5' stroke-linecap='round'%3E%3Cpath stroke='%230b7f73' d='M4 3c0 14 13 9 13 24'/%3E%3Cpath stroke='%23b84a00' d='M30 3c0 14-13 9-13 24'/%3E%3Cpath stroke='%235b4be0' d='M17 3v24'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/discover/style.css"></head><body>
+<header><div class="wrap">
+  <h1><a class="home" href="/" title="Back to both prototypes"><svg viewBox="0 0 34 30" fill="none" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path stroke="#0b7f73" d="M4 3c0 14 13 9 13 24"/><path stroke="#b84a00" d="M30 3c0 14-13 9-13 24"/><path stroke="#5b4be0" d="M17 3v24"/></svg>Discover</a></h1>
+  <form id="form"><input id="topics" aria-label="Topics" placeholder="AI, #robotics" maxlength="200" autocomplete="off"><button>Show feed</button></form>
+  <div class="tags"><span id="tags" style="display:contents"></span><span class="soft">Separate up to four topics with commas.</span></div>
+</div></header>
+<section class="streams" id="streams" aria-label="Sources"><div class="wrap">
+  <div class="sources" id="sources"></div>
+  <svg id="flow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="meet"><button type="button" id="all" aria-pressed="true">One feed</button></div>
+</div></section>
+<main class="wrap">
+  <div class="tools"><select id="order" aria-label="Order"><option value="mix">Mix platforms</option><option value="new">Newest first</option></select>
+  <select id="days" aria-label="Time range"><option value="1">Past day</option><option value="7">Past week</option><option value="30" selected>Past month</option></select>
+  <button type="button" id="refresh">Refresh</button></div>
+  <div id="status" role="status" aria-live="polite"></div>
+  <div class="feed" id="feed"></div>
+</main>
+<script type="module" src="/static/discover/feed.js"></script></body></html>

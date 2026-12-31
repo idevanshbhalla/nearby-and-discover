@@ -1,0 +1,35 @@
+/* Front page of the combined site: one panel per app, each in that app's own colours. */
+@font-face{font-family:Onest;font-weight:400 800;font-display:swap;src:url("nearby/fonts/onest-latin.woff2") format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 800;font-display:swap;src:url("discover/fonts/schibsted-grotesk-latin.woff2") format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:#f4f5f6;color:#17202a;font:17px/1.5 Onest,sans-serif}
+h1,h2,p{margin:0;text-wrap:balance}
+header,main{max-width:1120px;margin:auto;padding:0 24px}
+header{padding-top:clamp(28px,7vh,72px);padding-bottom:28px}
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:750;letter-spacing:-.03em;line-height:1.15;margin-bottom:8px}
+header p{color:#4c5865}
+main{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:40px}
+section{border-radius:20px;overflow:hidden;padding-bottom:26px;display:flex;flex-direction:column}
+section svg{display:block;width:100%;height:auto;margin-bottom:22px}
+section>:not(svg){margin-inline:26px}
+h2{font-size:1.7rem;font-weight:750;letter-spacing:-.02em;margin-bottom:4px}
+section p{margin-bottom:18px}
+form{display:flex;background:#fff;border-radius:13px;margin-top:auto}
+input{flex:1;min-width:0;border:0;background:none;font:inherit;color:#17202a;padding:13px 15px;outline:0}
+form:focus-within{outline:3px solid #4aa3ff;outline-offset:2px}
+button{border:0;margin:5px;padding:0 18px;min-height:44px;border-radius:9px;font:inherit;font-weight:650;cursor:pointer;white-space:nowrap;transition:background .15s}
+button:focus-visible{outline:3px solid #17202a;outline-offset:1px}
+.nearby{background:#0c3a30;color:#fff}.nearby p{color:#d3e8de}
+.nearby button{background:#a9ecc9;color:#0c3a30}.nearby button:hover{background:#8fdeb5}
+.discover{background:#fff;color:#17162e;font-family:"Schibsted Grotesk",sans-serif}.discover p{color:#5b5a76}
+.discover form{box-shadow:inset 0 0 0 2px #17162e}.discover button{background:#17162e;color:#fff}.discover button:hover{background:#3b35c9}
+
+/* Plays once on arrival: the search ring opens and pins land, while the streams run into the feed. */
+.ring{opacity:.2;transform-box:fill-box;transform-origin:center;animation:open .9s cubic-bezier(.16,1,.3,1) .1s backwards}
+.pin{animation:drop .5s cubic-bezier(.16,1,.3,1) .35s backwards}.pin.b{animation-delay:.5s}.pin.c{animation-delay:.65s}
+.stream{stroke-dasharray:1;animation:run .9s cubic-bezier(.16,1,.3,1) .2s backwards}
+@keyframes open{from{transform:scale(.1);opacity:.7}}
+@keyframes drop{from{opacity:0;transform:translateY(-26px)}}
+@keyframes run{from{stroke-dashoffset:1}}
+@media(max-width:800px){main{grid-template-columns:1fr}header,main{padding-inline:16px}section>:not(svg){margin-inline:18px}}
+@media(prefers-reduced-motion:reduce){.ring,.pin,.stream{animation:none}}

@@ -1,4 +1,4 @@
-"""Web server: two pages and three JSON endpoints."""
+"""Web server: a front page, the two apps and three JSON endpoints."""
 from pathlib import Path
 
 from fastapi import FastAPI, Query, Response
@@ -75,12 +75,12 @@ async def home():
 
 @app.get("/nearby")
 async def nearby_page():
-    return FileResponse(STATIC / "nearby.html")
+    return FileResponse(STATIC / "nearby" / "index.html")
 
 
 @app.get("/feed")
 async def feed_page():
-    return FileResponse(STATIC / "feed.html")
+    return FileResponse(STATIC / "discover" / "index.html")
 
 
 app.mount("/static", StaticFiles(directory=STATIC), name="static")

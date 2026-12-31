@@ -36,7 +36,7 @@ Open http://localhost:8000.
 | `nearby.py` | Understands the sentence, finds the place, finds businesses |
 | `feed.py` | One function per platform, then clean, limit and mix |
 | `common.py` | One HTTP helper and one small cache |
-| `static/` | Plain HTML, CSS and JavaScript, no build step |
+| `static/` | Front page, then one folder per app: plain HTML, CSS and JavaScript, no build step |
 
 ## Data sources
 
@@ -49,3 +49,7 @@ Open http://localhost:8000.
 | PeerTube via Sepia Search, Mastodon, DEV, Hacker News | Videos, posts, images, articles | Public APIs, excerpts only, always linked to the original, cached 10 minutes |
 
 Map data © OpenStreetMap contributors, available under the [ODbL](https://www.openstreetmap.org/copyright).
+
+Each app also has its own repository: [nearby-marketplace](https://github.com/idevanshbhalla/nearby-marketplace) and [discover-feed](https://github.com/idevanshbhalla/discover-feed).
+
+Fonts: Onest and Schibsted Grotesk, SIL Open Font License 1.1.

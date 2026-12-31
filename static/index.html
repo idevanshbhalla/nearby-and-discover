@@ -1,7 +1,32 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Two prototypes</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/static/style.css"></head><body>
-<header class="bar"><div class="inner"><h1>Two working prototypes</h1><p class="soft">Both use live public data. No sample listings or posts.</p></div></header>
-<main class="inner pick">
-<a class="card" href="/nearby?q=pharmacies+near+me&place=Adelaide"><h2>Nearby</h2><p>Say what you need and see real businesses around you.</p><p class="soft">Opens with pharmacies in Adelaide</p></a>
-<a class="card" href="/feed?topics=AI"><h2>Discover</h2><p>Follow a topic across several platforms in one feed.</p><p class="soft">Opens with the latest on AI</p></a>
+<title>Nearby and Discover</title><meta name="description" content="Two working prototypes on live public data."><meta name="theme-color" content="#f4f5f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 42'%3E%3Cpath fill='%230b6b57' d='M17 42C7 30 0 24 0 16a17 17 0 0 1 34 0c0 8-7 14-17 26z'/%3E%3Ccircle cx='17' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/home.css"></head><body>
+<header><h1>Two working prototypes</h1><p>Both run on live public data, with no sample listings or posts.</p></header>
+<main>
+  <section class="nearby">
+    <svg viewBox="0 0 400 200" aria-hidden="true">
+      <rect width="400" height="200" fill="#17513f"/>
+      <path d="M-10 70 160 54l90 20 160-34M96-10l34 70-26 150M286-10l-34 84 54 136M-10 160l130-16 160 20 130-20" fill="none" stroke="#2a6b56" stroke-width="12"/>
+      <circle class="ring" cx="252" cy="76" r="64" fill="#a9ecc9"/><circle cx="252" cy="76" r="10" fill="#4aa3ff" stroke="#fff" stroke-width="4"/>
+      <g transform="translate(160 14)"><g class="pin"><path fill="#e2556d" d="M17 42C7 30 0 24 0 16a17 17 0 0 1 34 0c0 8-7 14-17 26z"/><path d="M17 9v14M10 16h14" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g></g>
+      <g transform="translate(316 92)"><g class="pin b"><path fill="#ef8a4b" d="M17 42C7 30 0 24 0 16a17 17 0 0 1 34 0c0 8-7 14-17 26z"/><circle cx="17" cy="16" r="6" fill="#fff"/></g></g>
+      <g transform="translate(86 98)"><g class="pin c"><path fill="#a9ecc9" d="M17 42C7 30 0 24 0 16a17 17 0 0 1 34 0c0 8-7 14-17 26z"/><circle cx="17" cy="16" r="6" fill="#0c3a30"/></g></g>
+    </svg>
+    <h2>Nearby</h2><p>Say what you need in plain words and see real businesses around a place.</p>
+    <form action="/nearby"><input name="q" value="Pharmacies in Adelaide" aria-label="What do you need, and where?" maxlength="200" autocomplete="off" required><button>Search</button></form>
+  </section>
+  <section class="discover">
+    <svg viewBox="0 0 400 200" aria-hidden="true">
+      <rect width="400" height="200" fill="#e6e4fb"/>
+      <g fill="none" stroke-width="9" stroke-linecap="round">
+        <path class="stream" pathLength="1" stroke="#0b7f73" d="M60 60C60 120 200 96 200 150"/><path class="stream" pathLength="1" stroke="#5b4be0" d="M153 60C153 110 200 104 200 150"/>
+        <path class="stream" pathLength="1" stroke="#a3195b" d="M247 60C247 110 200 104 200 150"/><path class="stream" pathLength="1" stroke="#b84a00" d="M340 60C340 120 200 96 200 150"/></g>
+      <g><rect x="40" y="22" width="40" height="40" rx="12" fill="#0b7f73"/><rect x="133" y="22" width="40" height="40" rx="12" fill="#5b4be0"/><rect x="227" y="22" width="40" height="40" rx="12" fill="#a3195b"/><rect x="320" y="22" width="40" height="40" rx="12" fill="#b84a00"/></g>
+      <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M55 34v16l12-8z"/><path d="M144 34h18v12h-9l-5 4v-4h-4z"/><path d="M240 33h9l5 5v13h-14zM244 44h6"/><path d="m340 33-9 10h5v7h8v-7h5z"/></g>
+      <rect x="140" y="146" width="120" height="70" rx="14" fill="#17162e"/><path d="M160 168h80M160 184h50" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <h2>Discover</h2><p>Follow a topic across several platforms in one feed.</p>
+    <form action="/feed"><input name="topics" value="AI, robotics" aria-label="Topics" maxlength="200" autocomplete="off" required><button>Show feed</button></form>
+  </section>
 </main></body></html>
