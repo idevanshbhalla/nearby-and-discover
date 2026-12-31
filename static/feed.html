@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discover</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/static/style.css"></head><body>
+<header class="bar"><div class="inner narrow">
+  <div class="top"><h1>Discover</h1><a href="/nearby">Go to Nearby</a></div>
+  <form id="form"><input id="topics" aria-label="Topics" placeholder="AI, #robotics" maxlength="200" autocomplete="off"><button class="main">Show feed</button></form>
+  <p class="soft">Separate up to four topics with commas.</p>
+  <div class="chips" id="tags" aria-label="Topics"></div>
+  <div class="chips" id="sources" aria-label="Sources"></div>
+  <form><select id="order" aria-label="Order"><option value="mix">Mix platforms</option><option value="new">Newest first</option></select>
+  <select id="days" aria-label="Time range"><option value="1">Past day</option><option value="7">Past week</option><option value="30" selected>Past month</option></select>
+  <button type="button" id="refresh">Refresh</button></form>
+</div></header>
+<main class="inner narrow"><div id="status" role="status" aria-live="polite" style="padding:12px 16px 0"></div><div class="feed" id="feed"></div></main>
+<script type="module" src="/static/feed.js"></script></body></html>
